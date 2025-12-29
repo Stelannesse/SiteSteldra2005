@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steldra - Bibliothèque de Mangas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <span>Steldra</span>
+            </div>
+            <nav class="nav-categories">
+                <button class="nav-btn active" data-category="all">Tous</button>
+                <button class="nav-btn" data-category="manga">Mangas</button>
+                <button class="nav-btn" data-category="manhwa">Manhwa</button>
+                <button class="nav-btn" data-category="kdrama">K-drama</button>
+                <button class="nav-btn" data-category="film">Films</button>
+                <button class="nav-btn" data-category="serie">Séries</button>
+            </nav>
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un titre...">
+                    <button class="search-btn" id="searchBtn" aria-label="Rechercher" title="Rechercher">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="btn-add-nav" id="addMangaBtn">
+                    <i class="fas fa-plus"></i> Ajouter
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="add-manga-section hidden" id="addMangaSection">
+            <h2 id="addSectionTitle">Ajouter</h2>
+            <div class="type-selector" id="typeSelector">
+                <button type="button" class="type-btn" data-type="manga">
+                    <i class="fas fa-book"></i>
+                    <span>Manga</span>
+                </button>
+                <button type="button" class="type-btn" data-type="manhwa">
+                    <i class="fas fa-book-open"></i>
+                    <span>Manhwa</span>
+                </button>
+                <button type="button" class="type-btn" data-type="kdrama">
+                    <i class="fas fa-tv"></i>
+                    <span>K-drama</span>
+                </button>
+                <button type="button" class="type-btn" data-type="film">
+                    <i class="fas fa-film"></i>
+                    <span>Film</span>
+                </button>
+                <button type="button" class="type-btn" data-type="serie">
+                    <i class="fas fa-video"></i>
+                    <span>Série</span>
+                </button>
+            </div>
+            <form id="addMangaForm" class="hidden">
+                <div class="form-group">
+                    <label for="mangaTitle">Titre</label>
+                    <input type="text" id="mangaTitle" placeholder="Ex: One Piece" required>
+                </div>
+                <div class="form-group">
+                    <label for="mangaCategory">Catégorie</label>
+                    <select id="mangaCategory" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="manga">Manga</option>
+                        <option value="manhwa">Manhwa</option>
+                        <option value="kdrama">K-drama</option>
+                        <option value="film">Film</option>
+                        <option value="serie">Série</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mangaImage">URL de l'image</label>
+                    <input type="url" id="mangaImage" placeholder="https://exemple.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="mangaTotalTomes">Nombre total de tomes</label>
+                    <input type="number" id="mangaTotalTomes" min="1" placeholder="Ex: 100" required>
+                </div>
+                <div class="form-group">
+                    <label for="mangaOwnedTomes">Nombre de tomes possédés</label>
+                    <input type="number" id="mangaOwnedTomes" min="0" value="0" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Ajouter</button>
+                    <button type="button" class="btn-cancel" id="cancelBtn">Annuler</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="mangas-section">
+            <div class="mangas-grid" id="mangasGrid">
+                <!-- Les mangas seront ajoutés ici dynamiquement -->
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <p>📖 Aucun contenu dans cette catégorie</p>
+                <p>Ajoutez votre premier élément !</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
